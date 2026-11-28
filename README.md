@@ -1,62 +1,104 @@
 # Pulso Abierto — Actividad 4 · Programación Web
 
-Aplicación académica desarrollada con React, TypeScript y Vite para consultar los precios de Bitcoin, Ethereum y Solana en dólares estadounidenses mediante la API pública de CoinGecko. Permite buscar y filtrar resultados, navegar a páginas de detalle y marcar favoritos que se conservan después de recargar.
+**Alumno:** Ignacio Llinás  
+**Institución:** Teclab
 
-## Tecnologías
+## Descripción
 
-React, TypeScript, Vite, React Router, Zustand (con `persist` en `localStorage`), Zod, Vitest y Testing Library.
+Pulso Abierto es una aplicación web que permite consultar los precios de Bitcoin, Ethereum y Solana en dólares estadounidenses mediante la API pública de CoinGecko. Permite buscar, filtrar resultados, navegar entre vistas y guardar favoritos de forma persistente.
 
-## Instalación y ejecución local
+## Enlaces
 
-Requiere Node.js 20.19+ o 22.12+ y npm.
+- GitHub: https://github.com/nacholl86-max/pulso-abierto
+- Aplicación publicada: https://pulso-abierto-beta.vercel.app/
+
+## Tecnologías utilizadas
+
+- React
+- TypeScript
+- Vite
+- React Router
+- Zustand y localStorage
+- Zod
+- Vitest y Testing Library
+- Git, GitHub y Vercel
+
+## Instalación y ejecución
+
+Requiere Node.js 20.19+ de la rama 20, o 22.12+ de ramas compatibles, y npm.
+
+Instalar dependencias:
 
 ```bash
 npm ci
+```
+
+Ejecutar en desarrollo:
+
+```bash
 npm run dev
 ```
 
-Abrir la dirección local indicada por Vite.
-
-## Pruebas y compilación
+Ejecutar pruebas automatizadas:
 
 ```bash
 npm run test
-npm run typecheck
+```
+
+Generar el build productivo:
+
+```bash
 npm run build
+```
+
+Comprobar el build localmente:
+
+```bash
 npm run preview
 ```
 
-Abrir la dirección local indicada por `preview` para comprobar el build. Este proyecto no dispone de un script `lint`, por lo que `npm run lint` no corresponde a la configuración actual. Las pruebas usan mocks y no realizan consultas reales a CoinGecko.
+## Mejora de mantenibilidad
 
-## API y rutas
+Identifiqué una duplicación de los nombres y símbolos de las criptomonedas en los datos de demostración.
 
-API: `https://api.coingecko.com/api/v3/simple/price?ids=bitcoin,ethereum,solana&vs_currencies=usd`.
+Centralicé esta información utilizando la definición existente de las criptomonedas, evitando mantener datos repetidos y reduciendo el riesgo de inconsistencias.
 
-Rutas: `/` (consulta y listado) y `/criptomonedas/:id` (detalle de una criptomoneda). El archivo `vercel.json` redirige las rutas del navegador al HTML de la aplicación para que React Router pueda resolverlas cuando se abre o recarga un enlace directo.
+Comprobé que el proyecto continúa compilando, que las siete pruebas automatizadas siguen funcionando y que las consultas y la navegación conservan su comportamiento.
 
-No se requieren variables de entorno para la API pública utilizada. Nunca deben agregarse claves secretas a archivos enviados al navegador.
+También corregí la configuración de Vitest para resolver correctamente la ruta del archivo de preparación de pruebas.
 
-## Mejora de mantenibilidad — Actividad 4
+## Configuración del despliegue
 
-**Problema:** los nombres, identificadores y símbolos de las tres criptomonedas estaban duplicados entre `src/data/coins.ts` y los datos de demostración de `HomePage.tsx`.
+- Plataforma: Vercel.
+- Framework: Vite.
+- Rama: main.
+- Comando de compilación: npm run build.
+- Directorio de salida: dist.
+- Variables de entorno: no requeridas.
 
-**Cambio realizado:** `HomePage` ahora genera los datos de demostración a partir del catálogo `COINS`, manteniendo separados únicamente los precios ficticios. Esto deja una sola fuente para los datos identificatorios y conserva el comportamiento previsto de los botones de simulación.
+Se incorporó el archivo vercel.json para permitir el acceso directo y la recarga de las rutas administradas por React Router.
 
-**Verificación antirregresión:** pendiente de confirmar en un entorno con dependencias instaladas mediante `npm run test`, `npm run build`, `npm run preview` y los recorridos manuales (consulta, detalle, regreso, favoritos, recarga, validación y diseño móvil/escritorio). Registrar resultados reales aquí antes de entregar.
-
-## Publicación
-
-Repositorio de GitHub: **PENDIENTE — pegar enlace real**.
-
-Aplicación pública en Vercel: **PENDIENTE — pegar enlace real**.
-
-Configuración de Vercel: framework Vite; build `npm run build`; directorio de salida `dist`. Importar el repositorio que contiene este proyecto.
+Los directorios node_modules y dist, los archivos temporales y las configuraciones locales están excluidos mediante .gitignore.
 
 ## Verificación final
 
-- Pruebas ejecutadas: **PENDIENTE** (anotar resultado real de `npm run test`).
-- Build generado correctamente: **PENDIENTE** (anotar resultado real de `npm run build`).
-- Preview comprobado: **PENDIENTE**.
-- Despliegue realizado: **PENDIENTE**.
-- Verificación de URL pública, API, detalle directo, favoritos, formulario y responsividad: **PENDIENTE**.
-- Fecha de verificación: **PENDIENTE**.
+Fecha de verificación: 28/11/2026.
+
+- Pruebas automatizadas: 7 de 7 aprobadas.
+- Archivos de pruebas: 4 de 4 aprobados.
+- Build productivo: generado correctamente.
+- Preview local: comprobado correctamente.
+- Consulta a CoinGecko: exitosa.
+- Navegación entre listado y detalle: correcta.
+- Persistencia de favoritos: verificada.
+- Validación del formulario: correcta.
+- Diseño responsivo: comprobado en escritorio y vista móvil local de 375 x 667 píxeles.
+- Adaptación a una ventana estrecha en producción: correcta.
+- Consola del navegador: sin errores bloqueantes observados.
+- Auditoría de dependencias de producción: 0 vulnerabilidades detectadas.
+- Auditoría general: 3 vulnerabilidades en dependencias de desarrollo. No se forzaron actualizaciones incompatibles.
+- Repositorio GitHub: publicado correctamente.
+- Despliegue en Vercel: exitoso.
+- Recarga directa de la ruta de detalle en producción: verificada.
+
+La aplicación conserva las funcionalidades desarrolladas en los módulos anteriores y se encuentra publicada para su acceso público.
